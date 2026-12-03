@@ -45,3 +45,7 @@ The provisioning script creates one direct Agent Studio agent with a dynamic `al
 Run `npm test` for the route-map, allowlist, request-shape, and response-normalization tests. Run `git diff --check` to check whitespace. A live completion additionally requires a published Agent Studio agent, the configured Search API key, and approved test indices. `npm run provision` verifies and creates the demo resources when the supplied keys have the documented ACLs; local tests do not make provider calls.
 
 See [SPEC.md](SPEC.md) for the implementation contract.
+
+## Analytics and privacy
+
+The demo records anonymous page views in Conduit using `NEXT_PUBLIC_CONDUIT_APP_KEY`. The key must be registered for the exact production origin; the tracker respects browser Do Not Track. No SignalDock package or host is used.
