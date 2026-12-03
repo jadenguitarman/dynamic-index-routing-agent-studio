@@ -14,7 +14,7 @@ Local demo of an application choosing a request-time search scope for one Agent 
 ## Local use
 
 1. From the parent `Algolia Projects` folder, copy the shared `.env.example` to `.env`.
-2. Fill in the application ID, product index, Agent Studio key, management/indexing keys, and Agent Studio provider/model. Do not fill in generated index names, allowlists, or agent IDs.
+2. Fill in the application ID, product index, Agent Studio key, management/indexing keys, and Agent Studio provider/model in the shared `.env`. Put `NEXT_PUBLIC_CONDUIT_APP_KEY` in this app's `.env.local` if you want local analytics. Do not fill in generated index names, allowlists, or agent IDs.
 3. Run `npm run provision`. It verifies the product index, creates and seeds the support index, and creates or updates one direct Agent Studio agent with a dynamic search tool. Generated IDs and index names are written back to the shared `.env` and to the ignored `provisioned.env` file.
 4. The script writes `ALGOLIA_SUPPORT_INDEX`, `ALGOLIA_INDEX_ALLOWLIST`, and `DYNAMIC_ROUTING_AGENT_ID` into the shared `.env`, preserving the credentials you supplied. Set `PUBLISH_AGENTS=true` or pass `--publish` when the draft is ready to publish.
 5. Start the Next.js app with `npm run dev`, then open `http://localhost:3000`. For a production-style local check, run `npm run build && npm start`.
